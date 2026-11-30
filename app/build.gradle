@@ -1,0 +1,12 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.unstable.smpffa'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.unstable.smpffa'
+        minSdk 23
+        targetSdk 35
