@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>UNSTABLE SMP FFA</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;background:#263d28;color:white;font-family:Arial;overflow:hidden}
+header{text-align:center;background:#18251b;padding:12px;color:#ffd83d;font-size:25px;font-weight:bold}
+#arena{height:55vh;background:linear-gradient(#75b9ed 0 45%,#63834a 45% 60%,#777 60%);position:relative;overflow:hidden}
+.block{position:absolute;width:75px;height:35px;background:#777;border:3px solid #444}
+.bot{position:absolute;top:35%;font-size:65px;text-align:center}
+#nub{left:18%}#newbie{right:18%}
+#info{text-align:center;padding:8px}
+button{background:#344c36;color:white;border:2px solid #b9c9b9;border-radius:12px;padding:14px;font-weight:bold;margin:4px}
+#controls{position:absolute;bottom:15px;left:0;right:0;text-align:center}
+#health{color:#ff5555;font-size:23px}
+</style>
+</head>
+<body>
+<header>UNSTABLE SMP FFA</header>
+<div id="arena">
+<div class="block" style="left:5%;top:70%"></div>
+<div class="block" style="left:35%;top:78%"></div>
+<div class="block" style="right:5%;top:70%"></div>
+<div class="bot" id="nub">🧑‍🌾<br><small>Нуб</small></div>
+<div class="bot" id="newbie">🛡️<br><small>Новичок</small></div>
+</div>
+<div id="info">
+<div id="health">♥ ♥ ♥ ♥ ♥</div>
+<p id="status">Выбери противника!</p>
+<p>⚔️ Меч　🍎 ×5　🟢 ×16</p>
+</div>
+<div id="controls">
+<button onclick="choose(0)">НУБ</button>
+<button onclick="choose(1)">НОВИЧОК</button>
+<br>
+<button onclick="hit()">УДАР ⚔️</button>
+<button onclick="apple()">ЯБЛОКО 🍎</button>
+<button onclick="pearl()">ЭНДЕР-ПЕРЛ 🟢</button>
+</div>
+<script>
+let enemy=0,hp=20,apples=5,pearls=16,damage=0;
+function choose(n){
+ enemy=n;damage=0;hp=20;
+ document.getElementById('status').textContent=
+ n===0?'Ты сражаешься с Нубом! Меч и золотые яблоки.':
+ 'Ты сражаешься с Новичком! Железный меч и эндер-перлы.';
+}
+function hit(){
+ if(hp<=0)return;
+ damage+=5;
+ document.getElementById('status').textContent=
+ 'Ты ударил противника! Урон: '+damage+'/20';
+ if(damage>=20)document.getElementById('status').textContent='🏆 Победа! Ты победил!';
+}
+function apple(){
+ if(apples>0){apples--;hp=Math.min(20,hp+5);
+ document.getElementById('health').textContent='♥ '.repeat(Math.ceil(hp/4))+' | Яблок: '+apples;}
+}
+function pearl(){
+ if(pearls>0){pearls--;
+ document.getElementById('status').textContent='🟢 Эндер-перл использован! Осталось: '+pearls;}
+}
+</script>
+</body>
+</html>
